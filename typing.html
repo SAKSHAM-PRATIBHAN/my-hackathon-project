@@ -1,27 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TypeSprint | Typing speed test</title>
-  <link rel="stylesheet" href="style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Type Duel — Live Typing Races</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#"><span class="brand-mark">T</span><span>type<em>duel</em></span></a>
+        <div class="room-pill"><span class="pulse"></span> ROOM <strong>RACE-928</strong><button class="copy-btn" aria-label="Copy room code">⧉</button></div>
+        <div class="round-label">ROUND <strong>01</strong><span class="slash">/</span> 03</div>
+      </header>
 
-</head>
-<body>
-    <div class="container">
-        <h1>Typing Test</h1>
-        <p id="text-to-type">hello tis the best one u have met if you think this is a scam pls tell the teacher to priont another version of me bcz i dont think that i can take it anymore</p>
-        <textarea id="user-input" placeholder="start typing...."></textarea>
-        <a href="typing.html"><button id="submit-btn">Submit</button></a>
-        <div id="result">
-            <h2>Your Results:</h2>
-            <p id="accuracy">Accuracy:0%</p>
-            <p id="wpm">Words per minute:0</p>
+      <section class="hero">
+        <p class="eyebrow"><span></span> HEAD TO HEAD</p>
+        <h1>Words move fast.<br /><i>So do you.</i></h1>
+        <p class="subtitle">Type the passage flawlessly. First one across the line wins the duel.</p>
+      </section>
 
-
+      <section class="battle-card" aria-label="Typing battle">
+        <div class="players">
+          <article class="player you">
+            <div class="avatar avatar-you">J</div>
+            <div><p class="player-kicker">YOU</p><h2>Jules</h2></div>
+            <div class="stats"><strong id="wpm">0</strong><span>WPM</span></div>
+          </article>
+          <div class="versus"><span>VS</span></div>
+          <article class="player opponent">
+            <div class="avatar avatar-opponent">M</div>
+            <div><p class="player-kicker">OPPONENT</p><h2>Maya</h2></div>
+            <div class="stats"><strong id="opponent-wpm">82</strong><span>WPM</span></div>
+          </article>
         </div>
-    </div>
-  
-  <script src="script.js"></script>
-</body>
+
+        <div class="race-lanes">
+          <div class="lane-label"><span><b class="dot green"></b> JULES</span><span id="you-percent">0%</span></div>
+          <div class="track"><div class="progress you-progress" id="you-progress"><span class="runner">J</span></div></div>
+          <div class="lane-label opponent-label"><span><b class="dot orange"></b> MAYA</span><span id="opponent-percent">18%</span></div>
+          <div class="track opponent-track"><div class="progress opponent-progress" id="opponent-progress"><span class="runner opponent-runner">M</span></div></div>
+        </div>
+
+        <div class="passage-wrap">
+          <div class="passage-meta"><span>THE PASSAGE</span><span id="word-count">0 / 37 WORDS</span></div>
+          <p class="passage" id="passage" aria-label="Passage to type"></p>
+        </div>
+
+        <div class="typing-zone">
+          <label for="typing-input">YOUR TURN</label>
+          <textarea id="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Click here and start typing the passage..."></textarea>
+          <div class="input-footer"><span id="accuracy">100% ACCURACY</span><span><kbd>⌘</kbd> <kbd>↵</kbd> to focus</span></div>
+        </div>
+      </section>
+
+      <div class="bottom-row">
+        <p class="hint"><span class="hint-icon">↯</span> Accuracy is everything. A wrong word slows you down.</p>
+        <button class="new-race" id="new-race"><span>↻</span> NEW RACE</button>
+      </div>
+    </main>
+    <div class="toast" id="toast">Room code copied</div>
+    <script src="script.js"></script>
+  </body>
 </html>
