@@ -1,2 +1,3 @@
 # my-hackathon-project1
-my first project is a simple project which just measures how good your accuracy and typing speed is 
+This is our project for the hackathon
+Team:SD102
